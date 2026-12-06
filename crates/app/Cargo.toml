@@ -1,0 +1,22 @@
+[package]
+name = "app"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "orbiterror"
+path = "src/main.rs"
+
+[dependencies]
+cpal.workspace = true
+env_logger.workspace = true
+game-core.workspace = true
+log.workspace = true
+pollster.workspace = true
+rand.workspace = true
+renderer.workspace = true
+symphonia.workspace = true
+wgpu.workspace = true
+winit.workspace = true
+zune-jpeg.workspace = true

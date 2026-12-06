@@ -1,0 +1,81 @@
+# A última estação
+
+Há muito tempo, um anel de estações foi construído para defender a Terra de um inimigo de fora. O inimigo destruiu uma a uma. Esta é a última ainda em órbita.
+
+O alarme toca na sala de controle: ORBIT ERROR. A estação está caindo em direção à atmosfera, onde vai se queimar. Uma segunda linha na tela é pior: formas de vida não humanas detectadas a bordo.
+
+Você é o comandante. A nave de emergência continua acoplada no outro extremo da estação. Chegue até ela.
+
+A sabotagem deixou os corredores escuros, as máquinas falhando e o seu capacete meio cego.
+---
+# Objetivo e perigos
+
+Encontre a porta da câmara de descompressão com a lâmpada vermelha e entre nela antes que a contagem regressiva do visor chegue a zero. No zero a estação se desfaz e a partida está perdida.
+
+- Tempo: cada partida constrói um labirinto novo, e o tempo vem desse labirinto, de modo que sempre dá para vencer.
+- Escuridão: a lanterna do capacete é a luz principal. Poucas lâmpadas do teto funcionam.
+- O mapa que falha: precisa de energia para carregar, aparece por pouco tempo e vem coberto de manchas.
+- Há mais alguma coisa a bordo, e o toque dela mata.
+
+Um labirinto maior é mais difícil: no menu, aperte B para o próximo ficar {size_step} blocos mais largo, até {largest}. Labirintos maiores também dão um pouco menos de folga por metro.
+---
+# Teclas
+
+{keys}
+---
+# Os biobots
+
+O inimigo nunca veio a bordo. Ele mandou biobots, drones biológicos que viajaram dentro de micrometeoritos, entraram na estação e cresceram no escuro, alimentando-se de radiação.
+
+VERMES são centopeias pálidas com a cabeça levemente esverdeada. Correm pelo chão, paredes e teto.
+
+- São cegos e sentem o movimento. Escute o barulho de muitas patinhas.
+- Perigo: são rápidos e explodem quando alcançam você.
+- Fraqueza: fique parado e eles perdem você. Só um tiro na cabeça os mata.
+
+BOLHAS DE GOSMA são bolas irregulares, com brilho verde-limão, que zumbem como um motor elétrico.
+
+- São atraídas pela luz: a sua lanterna, o clarão de um tiro, um bastão aceso.
+- Perigo: depois de brilhar muito mais forte, soltam um raio curto. O toque delas também mata.
+- Fraqueza: apague a lanterna (F3) e elas não veem você. Um tiro certeiro as mata.
+
+Um toque basta para matar você. Nenhuma perseguição passa de {chase} segundos: sempre dá para escapar sem lutar.
+---
+# Seus recursos
+
+A PISTOLA DE RAIOS. Uma pequena mira marca o centro da visão.
+
+- Atire com o botão esquerdo do mouse ou com a barra de espaço (Space): um toque, um tiro.
+- Ela guarda {charges} cargas, mostradas no visor. Vazia, só faz clique.
+
+OS BASTÕES DE LUZ. Você leva {sticks}, e não há outros para pegar.
+
+- Lance um com o botão direito do mouse. Ele acende e sai quicando.
+- Enquanto rola, os vermes o sentem. Enquanto brilha, as bolhas o veem.
+- O biobot vai atrás do que estiver mais perto, você ou o bastão. Ele se apaga logo depois de parar: aproveite o tempo.
+
+A LANTERNA. F3 apaga e acende. No escuro as bolhas não veem você, mas você também quase não enxerga. Para os vermes não faz diferença.
+---
+# Mapa e recargas
+
+Aperte F2 para ver o mapa do capacete. Falta energia:
+
+- primeiro o mapa leva de {map_wait_min} a {map_wait_max} segundos para carregar;
+- depois aparece por {map_shown} segundos;
+- manchas escuras escondem partes dele, em lugares diferentes a cada vez.
+
+Dá para continuar andando e atirando enquanto ele está na tela.
+
+Há células de carga presas em algumas paredes, com uma pequena luz piscando. Elas aparecem no mapa. Chegue perto, olhe para uma e aperte E para ganhar {refill} cargas, até o limite de {charges}.
+---
+# O tempo e o menu
+
+O relógio do visor mostra quanto falta. Nos últimos {last_seconds} segundos os números ficam vermelhos e piscam, a visão treme, o calor invade as bordas e o metal range.
+
+- Escape durante a partida abre o menu e pausa tudo. Enter volta para ela.
+- No menu, G desiste de uma partida pausada.
+- O melhor tempo de fuga de cada tamanho de labirinto fica guardado.
+- M liga e desliga a música.
+- Escape no menu fecha o jogo.
+
+Boa sorte, comandante.

@@ -1,0 +1,46 @@
+[workspace]
+members = ["crates/game-core", "crates/renderer", "crates/app"]
+default-members = ["crates/app"]
+resolver = "2"
+
+[workspace.package]
+version = "0.7.0"
+edition = "2021"
+license = "Apache-2.0"
+
+[workspace.dependencies]
+game-core = { path = "crates/game-core" }
+renderer = { path = "crates/renderer" }
+bytemuck = { version = "1.25", features = ["derive"] }
+# Sound output. On Linux it needs the ALSA headers (libasound2-dev).
+cpal = "0.18"
+env_logger = "0.11"
+glam = "0.34"
+log = "0.4"
+pollster = "1.0"
+rand = "0.10"
+rand_chacha = { version = "0.10", default-features = false }
+# Only to decode the background music.
+symphonia = { version = "0.6", default-features = false, features = ["mp3"] }
+wgpu = "30"
+winit = "0.30"
+# Only to decode the title picture.
+zune-jpeg = "0.5.15"
+
+# Decoding the music without optimisation takes seconds.
+[profile.dev.package.symphonia-core]
+opt-level = 3
+
+[profile.dev.package.symphonia-bundle-mp3]
+opt-level = 3
+
+# The same for the title picture.
+[profile.dev.package.zune-jpeg]
+opt-level = 3
+
+[profile.dev.package.zune-core]
+opt-level = 3
+
+# The tests build thousands of mazes, up to the largest size.
+[profile.dev.package.game-core]
+opt-level = 2

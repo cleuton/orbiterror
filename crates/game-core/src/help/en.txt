@@ -1,0 +1,81 @@
+# The last station
+
+Long ago a ring of stations was built to defend the Earth against an enemy from outside. The enemy destroyed them one by one. This is the last one still in orbit.
+
+The alarm sounds in the control room: ORBIT ERROR. The station is falling toward the atmosphere, where it will burn. A second line on the screen is worse: non-human life forms detected aboard.
+
+You are the commander. The emergency shuttle is still docked at the far end of the station. Reach it.
+
+The sabotage left the corridors dark, the machines failing and your helmet half blind.
+---
+# Goal and dangers
+
+Find the airlock door with the red lamp and walk into it before the countdown on your visor reaches zero. At zero the station breaks apart and the run is lost.
+
+- Time: every run builds a new maze, and the time you get comes from that maze, so every run can be won.
+- Darkness: your helmet lantern is the main light. Few ceiling lamps still work.
+- The failing map: it needs energy to load, shows for a short while and is covered by blotches.
+- Something else is aboard, and its touch kills.
+
+A bigger maze is harder: press B in the menu to make the next one {size_step} tiles wider, up to {largest}. Bigger mazes also give a little less spare time for each metre.
+---
+# Keys
+
+{keys}
+---
+# The biobots
+
+The enemy never came aboard. It sent biobots, biological drones that rode inside micrometeorites, got into the station and grew in the dark, feeding on radiation.
+
+WORMS are pale centipedes with a faint green head. They run along floor, walls and ceiling.
+
+- They are blind and feel movement. Listen for the patter of many small feet.
+- Danger: they are fast, and they burst when they reach you.
+- Weakness: stand still and they lose you. Only a shot in the head kills them.
+
+GOO BLOBS are lumpy balls with a lime green glow that hum like an electric motor.
+
+- They are drawn by light: your lantern, the flash of a shot, a lit glow stick.
+- Danger: after glowing much brighter they spit a short bolt. Their touch kills too.
+- Weakness: switch the lantern off (F3) and they cannot see you. One good shot kills them.
+
+One touch is enough to kill you. No chase lasts more than {chase} seconds: you can always get away without a fight.
+---
+# Your tools
+
+THE RAY GUN. A small crosshair marks the middle of the view.
+
+- Fire with the left mouse button or Space: one press, one shot.
+- It holds {charges} charges, shown on the visor. Empty, it only clicks.
+
+THE GLOW STICKS. You carry {sticks}, and there are no new ones.
+
+- Throw one with the right mouse button. It lights up and bounces away.
+- While it rolls, worms feel it. While it shines, blobs see it.
+- A biobot goes for whichever is nearer, you or the stick. It goes out soon after it stops, so use the time.
+
+THE LANTERN. F3 switches it off and on. In the dark the blobs cannot see you, but you can hardly see either. The worms do not care.
+---
+# Map and refills
+
+Press F2 for the helmet map. The helmet is short of energy:
+
+- first the map takes from {map_wait_min} to {map_wait_max} seconds to load;
+- then it shows for {map_shown} seconds;
+- dark blotches hide parts of it, in different places every time.
+
+You can keep walking and shooting while it is on the screen.
+
+Charge cells hang on some corridor walls, with a small blinking light. They are marked on the map. Stand near one, look at it and press E to take {refill} charges, up to {charges}.
+---
+# Time and the menu
+
+The clock on the visor shows what is left. In the last {last_seconds} seconds the figures turn red and blink, the view shakes, heat creeps in from the edges and the metal creaks.
+
+- Escape during a run opens the menu and pauses everything. Enter goes back in.
+- G in the menu gives up a paused run.
+- The best escape time of each maze size is kept between starts.
+- M switches the music off and on.
+- Escape in the menu closes the game.
+
+Good luck, commander.
