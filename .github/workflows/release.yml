@@ -1,0 +1,123 @@
+name: Release packages
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  package:
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+    container: ${{ matrix.container }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: linux-debian-ubuntu
+            os: ubuntu-22.04
+            exe: orbiterror
+            run: ./orbiterror
+            req_en: "A Vulkan capable graphics driver (e.g. libvulkan1 and mesa-vulkan-drivers) and ALSA (libasound2): sudo apt install libvulkan1 mesa-vulkan-drivers libasound2"
+            req_pt: "Um driver grafico com suporte a Vulkan (ex.: libvulkan1 e mesa-vulkan-drivers) e ALSA (libasound2): sudo apt install libvulkan1 mesa-vulkan-drivers libasound2"
+          - name: linux-redhat
+            os: ubuntu-latest
+            container: almalinux:9
+            exe: orbiterror
+            run: ./orbiterror
+            req_en: "A Vulkan capable graphics driver and ALSA: sudo dnf install vulkan-loader mesa-vulkan-drivers alsa-lib"
+            req_pt: "Um driver grafico com suporte a Vulkan e ALSA: sudo dnf install vulkan-loader mesa-vulkan-drivers alsa-lib"
+          - name: windows
+            os: windows-latest
+            exe: orbiterror.exe
+            run: orbiterror.exe
+            req_en: "Windows 10 or newer with a DirectX 12 or Vulkan graphics driver."
+            req_pt: "Windows 10 ou superior com driver grafico DirectX 12 ou Vulkan."
+          - name: macos
+            os: macos-latest
+            exe: orbiterror
+            run: ./orbiterror
+            req_en: "macOS 12 or newer (Apple Silicon)."
+            req_pt: "macOS 12 ou superior (Apple Silicon)."
+            note_en: "macOS may block the program because it is not signed. If so, run once:  xattr -dr com.apple.quarantine ."
+            note_pt: "O macOS pode bloquear o programa por nao ser assinado. Se isso ocorrer, execute uma vez:  xattr -dr com.apple.quarantine ."
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Install tools (Red Hat container)
+        if: matrix.container
+        run: dnf install -y gcc make git zip tar gzip alsa-lib-devel curl python3
+
+      - uses: actions/checkout@v4
+
+      - name: Install Debian/Ubuntu build dependencies
+        if: matrix.name == 'linux-debian-ubuntu'
+        run: sudo apt-get update && sudo apt-get install -y libasound2-dev
+
+      - name: Install Rust
+        run: |
+          if ! command -v cargo >/dev/null; then
+            curl -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal
+            echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
+          fi
+          rustup update stable || true
+
+      - name: Build (release)
+        run: |
+          export PATH="$HOME/.cargo/bin:$PATH"
+          cargo build --release -p app
+
+      - name: Package
+        env:
+          NAME: ${{ matrix.name }}
+          EXE: ${{ matrix.exe }}
+          RUN: ${{ matrix.run }}
+          REQ_EN: ${{ matrix.req_en }}
+          REQ_PT: ${{ matrix.req_pt }}
+          NOTE_EN: ${{ matrix.note_en }}
+          NOTE_PT: ${{ matrix.note_pt }}
+        run: |
+          VERSION="${GITHUB_REF_NAME}"
+          [ "${GITHUB_REF_TYPE}" = "tag" ] || VERSION="dev-${GITHUB_SHA::7}"
+          DIR="orbiterror-${VERSION}-${NAME}"
+          mkdir "$DIR"
+          cp "target/release/${EXE}" "$DIR/"
+          cp -r assets "$DIR/assets"
+          VERSION="$VERSION" PLATFORM="$NAME" "$(command -v python3 || command -v python)" - <<'PY' > "$DIR/INSTALL.txt"
+          import os
+          t = open("packaging/INSTALL.template.txt", encoding="utf-8").read()
+          for k in ("VERSION", "PLATFORM", "RUN", "REQ_EN", "REQ_PT", "NOTE_EN", "NOTE_PT"):
+              v = os.environ.get(k, "")
+              if k.startswith("NOTE") and v:
+                  v = "Note / Nota\n  " + v + "\n"
+              t = t.replace("@" + k + "@", v)
+          print(t)
+          PY
+          if [ "${RUNNER_OS}" = "Windows" ]; then
+            7z a -tzip "${DIR}.zip" "$DIR"
+          else
+            zip -r "${DIR}.zip" "$DIR"
+          fi
+          echo "ZIP=${DIR}.zip" >> "$GITHUB_ENV"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.name }}
+          path: ${{ env.ZIP }}
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: package
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*.zip

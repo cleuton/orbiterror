@@ -1,0 +1,46 @@
+ORBIT ERROR @VERSION@ - @PLATFORM@
+==================================================
+
+Site / Website : https://orbiterror.com
+GitHub         : https://github.com/cleuton/orbiterror
+
+--------------------------------------------------
+ENGLISH
+--------------------------------------------------
+Requirements
+  @REQ_EN@
+
+Installation
+  1. Unzip this file anywhere you like. You get a folder with the game
+     program and the "assets" folder.
+  2. Keep the program and the "assets" folder side by side. Do not move one
+     without the other.
+  3. Open a terminal / command prompt INSIDE that folder (the game looks for
+     "assets" in the current folder) and run:
+
+         @RUN@
+
+@NOTE_EN@
+Uninstall: delete the folder.
+
+--------------------------------------------------
+PORTUGUES
+--------------------------------------------------
+Requisitos
+  @REQ_PT@
+
+Instalacao
+  1. Descompacte este arquivo onde quiser. Voce obtera uma pasta com o
+     programa do jogo e a pasta "assets".
+  2. Mantenha o programa e a pasta "assets" lado a lado. Nao mova um sem o
+     outro.
+  3. Abra um terminal / prompt de comando DENTRO dessa pasta (o jogo procura
+     "assets" na pasta atual) e execute:
+
+         @RUN@
+
+@NOTE_PT@
+Desinstalar: apague a pasta.
+
+--------------------------------------------------
+Licence / Licenca: Apache-2.0
